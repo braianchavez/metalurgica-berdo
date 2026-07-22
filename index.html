@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metalúrgica Berdo — Silos y equipamiento agropecuario | Colonia Menonita, La Pampa</title>
+<meta name="description" content="Fabricamos silos, guardaganado, cargadores de hacienda y tranqueras a medida. Financiamiento propio, montaje con grúa y envíos a todo el país.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --navy-950:#070f1c;
+  --navy-900:#0c1c33;
+  --navy-800:#12294a;
+  --navy-700:#1c3c67;
+  --steel-700:#3d4650;
+  --steel-500:#6b7480;
+  --steel-300:#aab2ba;
+  --steel-100:#e3e6e9;
+  --red-700:#8f151f;
+  --red-600:#b81f2b;
+  --red-500:#d4342f;
+  --gold-600:#c99a2e;
+  --gold-500:#e6b53d;
+  --cream:#f6f4ef;
+  --white:#ffffff;
+  --ink:#0f1720;
+  --ink-soft:#4a5560;
+  --radius:14px;
+  --maxw:1240px;
+  --shadow-lg:0 30px 60px -20px rgba(7,15,28,0.35);
+  --shadow-sm:0 8px 24px -12px rgba(7,15,28,0.25);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:'Manrope',sans-serif;
+  margin:0;
+  color:var(--navy-950);
+  letter-spacing:-0.01em;
+}
+p{margin:0;}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+.eyebrow{
+  font-family:'IBM Plex Mono',monospace;
+  font-size:12.5px;
+  font-weight:600;
+  letter-spacing:0.16em;
+  text-transform:uppercase;
+  color:var(--red-600);
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.eyebrow::before{
+  content:"";
+  width:26px;height:2px;
+  background:var(--red-600);
+  display:inline-block;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+section{position:relative;}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:16px 28px;
+  border-radius:8px;
+  font-family:'Manrope',sans-serif;
+  font-weight:700;
+  font-size:15px;
+  letter-spacing:0.01em;
+  cursor:pointer;
+  border:2px solid transparent;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  white-space:nowrap;
+}
+.btn-gold{background:var(--gold-500);color:var(--navy-950);}
+.btn-gold:hover{background:var(--gold-600);transform:translateY(-2px);box-shadow:var(--shadow-sm);}
+.btn-outline{border-color:rgba(255,255,255,0.55);color:#fff;background:transparent;}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,0.08);transform:translateY(-2px);}
+.btn-outline-dark{border-color:var(--navy-800);color:var(--navy-900);background:transparent;}
+.btn-outline-dark:hover{background:var(--navy-900);color:#fff;transform:translateY(-2px);}
+.btn-sm{padding:11px 18px;font-size:13px;}
+.btn svg{width:18px;height:18px;flex-shrink:0;}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+
+/* corrugated divider — mimics the ribbed steel of the silo bodies */
+.corrugated{
+  height:22px;
+  width:100%;
+  background-image:repeating-linear-gradient(90deg, rgba(18,41,74,0.14) 0 3px, transparent 3px 9px);
+  background-color:var(--steel-100);
+}
+.corrugated.on-dark{background-color:var(--navy-900);background-image:repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0 3px, transparent 3px 9px);}
+
+/* ============ NAV ============ */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(7,15,28,0.0);
+  transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  padding:22px 0;
+}
+header.scrolled{background:rgba(7,15,28,0.94);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,0.25);padding:14px 0;}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+.brand{display:flex;align-items:center;gap:12px;color:#fff;}
+.brand-mark{width:38px;height:38px;flex-shrink:0;}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;}
+.brand-text b{font-family:'Manrope',sans-serif;font-weight:800;font-size:16.5px;letter-spacing:0.02em;}
+.brand-text span{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--gold-500);letter-spacing:0.08em;}
+.nav-links{display:flex;align-items:center;gap:34px;}
+.nav-links a{color:rgba(255,255,255,0.82);font-size:14.5px;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--gold-500);}
+.nav-cta{display:flex;align-items:center;gap:14px;}
+.nav-toggle{display:none;background:none;border:none;color:#fff;cursor:pointer;}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  background:linear-gradient(180deg, rgba(7,15,28,0.35) 0%, rgba(7,15,28,0.55) 45%, rgba(7,15,28,0.96) 100%), url('img/crane-silo-hero.jpeg') center 30%/cover no-repeat;
+}
+.hero-inner{max-width:var(--maxw);margin:0 auto;padding:180px 32px 0;width:100%;position:relative;z-index:2;}
+.hero h1{
+  color:#fff;font-size:clamp(38px,5.4vw,68px);font-weight:800;line-height:1.04;
+  max-width:900px;margin-top:22px;
+}
+.hero h1 em{font-style:normal;color:var(--gold-500);}
+.hero .eyebrow{color:var(--gold-500);}
+.hero .eyebrow::before{background:var(--gold-500);}
+.hero-sub{color:rgba(255,255,255,0.82);font-size:18px;max-width:600px;margin-top:22px;}
+.hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+.hero-plate{
+  margin-top:56px;border-top:1px solid rgba(255,255,255,0.18);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.hero-plate div{
+  padding:20px 10px 26px 0;border-right:1px solid rgba(255,255,255,0.14);
+}
+.hero-plate div:last-child{border-right:none;}
+.hero-plate b{
+  display:block;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;letter-spacing:0.01em;
+}
+.hero-plate span{display:block;color:rgba(255,255,255,0.55);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;margin-top:6px;font-family:'IBM Plex Mono',monospace;}
+
+/* ============ QUIENES SOMOS ============ */
+.about{background:var(--cream);padding:110px 0 90px;}
+.about-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:72px;align-items:center;}
+.about h2{font-size:clamp(30px,3.4vw,42px);margin-top:16px;line-height:1.14;font-weight:800;}
+.about p.lead{margin-top:22px;font-size:17px;color:var(--ink-soft);max-width:520px;}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:38px;}
+.stat b{
+  display:block;font-family:'Manrope',sans-serif;font-weight:800;font-size:30px;color:var(--navy-950);
+}
+.stat span{display:block;font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;font-family:'IBM Plex Mono',monospace;}
+.stat{border-left:3px solid var(--red-600);padding-left:16px;}
+.about-media{position:relative;}
+.about-media img{border-radius:var(--radius);box-shadow:var(--shadow-lg);}
+.about-tag{
+  position:absolute;bottom:-26px;left:-26px;background:var(--navy-950);color:#fff;
+  padding:18px 22px;border-radius:10px;box-shadow:var(--shadow-lg);max-width:230px;
+}
+.about-tag b{display:block;color:var(--gold-500);font-size:22px;font-family:'IBM Plex Mono',monospace;}
+.about-tag span{display:block;font-size:12px;color:rgba(255,255,255,0.7);margin-top:4px;line-height:1.4;}
+
+/* ============ PRODUCT CARDS (nameplate signature) ============ */
+.catalog{background:var(--navy-950);padding:110px 0 100px;color:#fff;}
+.catalog .section-head{max-width:640px;}
+.catalog h2{color:#fff;font-size:clamp(30px,3.4vw,42px);margin-top:16px;font-weight:800;}
+.catalog p.lead{color:rgba(255,255,255,0.62);margin-top:18px;font-size:16.5px;}
+.product-grid{
+  margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;
+}
+.product-grid .full{grid-column:span 3;}
+.plate{
+  position:relative;background:#0e1c31;border:1px solid rgba(255,255,255,0.09);
+  border-radius:var(--radius);overflow:hidden;
+  transition:transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.plate:hover{transform:translateY(-8px);box-shadow:0 30px 60px -18px rgba(0,0,0,0.55);border-color:rgba(230,181,61,0.4);}
+.plate .bolt{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #cfd6dc, #6b7480 70%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,0.25);
+  z-index:3;
+}
+.plate .bolt.tl{top:10px;left:10px;} .plate .bolt.tr{top:10px;right:10px;}
+.plate .bolt.bl{bottom:10px;left:10px;} .plate .bolt.br{bottom:10px;right:10px;}
+.plate-media{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.plate-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.plate:hover .plate-media img{transform:scale(1.06);}
+.plate-ribbon{
+  position:absolute;top:14px;left:14px;background:var(--red-600);color:#fff;
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:0.07em;
+  padding:6px 11px;border-radius:5px;text-transform:uppercase;z-index:2;
+}
+.plate-body{padding:26px 24px 24px;}
+.plate-body h3{color:#fff;font-size:19.5px;font-weight:700;}
+.plate-body p{color:rgba(255,255,255,0.6);font-size:14px;margin-top:10px;line-height:1.55;}
+.plate-specs{
+  margin-top:18px;border-top:1px dashed rgba(255,255,255,0.16);padding-top:14px;
+  display:flex;flex-direction:column;gap:8px;
+}
+.plate-specs div{display:flex;justify-content:space-between;gap:12px;font-size:12.5px;}
+.plate-specs .k{color:rgba(255,255,255,0.45);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.04em;font-size:11px;}
+.plate-specs .v{color:#fff;font-weight:600;text-align:right;}
+.plate-cta{
+  margin-top:20px;display:flex;align-items:center;gap:8px;color:var(--gold-500);
+  font-family:'Manrope',sans-serif;font-weight:700;font-size:13.5px;
+}
+.plate-cta svg{width:16px;height:16px;transition:transform .25s;}
+.plate:hover .plate-cta svg{transform:translateX(4px);}
+
+/* ============ PROCESO ============ */
+.process{background:var(--cream);padding:110px 0;}
+.process-grid{margin-top:60px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;}
+.steps{display:flex;flex-direction:column;}
+.step{display:flex;gap:22px;padding:26px 0;border-top:1px solid var(--steel-100);}
+.step:last-child{border-bottom:1px solid var(--steel-100);}
+.step-num{
+  font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--red-600);font-size:14px;
+  width:36px;flex-shrink:0;padding-top:2px;
+}
+.step h4{font-size:17px;font-weight:700;}
+.step p{color:var(--ink-soft);font-size:14.5px;margin-top:8px;max-width:440px;}
+.process-media{position:sticky;top:110px;}
+.process-media img{border-radius:var(--radius);box-shadow:var(--shadow-lg);}
+.process-media .cap{
+  margin-top:16px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-soft);
+  display:flex;justify-content:space-between;border-top:1px solid var(--steel-100);padding-top:12px;
+}
+
+/* ============ BENEFICIOS ============ */
+.benefits{background:var(--navy-900);padding:100px 0;color:#fff;}
+.benefits .section-head{max-width:600px;}
+.benefits h2{color:#fff;font-size:clamp(28px,3.2vw,38px);margin-top:16px;font-weight:800;}
+.benefit-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(255,255,255,0.09);border-radius:var(--radius);overflow:hidden;}
+.benefit{background:var(--navy-900);padding:34px 30px;transition:background .3s;}
+.benefit:hover{background:#132c4d;}
+.benefit svg{width:30px;height:30px;color:var(--gold-500);}
+.benefit h4{color:#fff;font-size:16.5px;margin-top:18px;font-weight:700;}
+.benefit p{color:rgba(255,255,255,0.56);font-size:13.5px;margin-top:8px;line-height:1.5;}
+
+/* ============ GALERIA ============ */
+.gallery{background:var(--cream);padding:110px 0;}
+.gallery-grid{
+  margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:14px;
+}
+.gitem{position:relative;border-radius:10px;overflow:hidden;cursor:pointer;}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease, filter .5s ease;}
+.gitem:hover img{transform:scale(1.08);filter:brightness(0.75);}
+.gitem::after{
+  content:attr(data-label);position:absolute;left:14px;bottom:14px;color:#fff;
+  font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.03em;
+  opacity:0;transform:translateY(8px);transition:opacity .3s, transform .3s;
+}
+.gitem:hover::after{opacity:1;transform:translateY(0);}
+.gitem.tall{grid-row:span 2;}
+.gitem.wide{grid-column:span 2;}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(7,10,18,0.92);z-index:2000;display:none;align-items:center;justify-content:center;padding:40px;}
+.lightbox.open{display:flex;}
+.lightbox img{max-width:90vw;max-height:85vh;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.5);}
+.lightbox-close{position:absolute;top:28px;right:36px;color:#fff;background:none;border:none;cursor:pointer;}
+.lightbox-close svg{width:30px;height:30px;}
+
+/* ============ SECTORES MARQUEE ============ */
+.sectors{background:var(--navy-950);padding:30px 0;overflow:hidden;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08);}
+.marquee-track{display:flex;width:max-content;animation:scroll-left 32s linear infinite;}
+.marquee-track span{
+  font-family:'IBM Plex Mono',monospace;color:rgba(255,255,255,0.42);font-size:13.5px;
+  letter-spacing:0.06em;text-transform:uppercase;padding:0 34px;white-space:nowrap;display:flex;align-items:center;gap:34px;
+}
+.marquee-track span::after{content:"◆";color:var(--red-600);font-size:9px;}
+@keyframes scroll-left{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============ TESTIMONIOS ============ */
+.testimonials{background:var(--cream);padding:110px 0;}
+.testi-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+.testi{background:#fff;border:1px solid var(--steel-100);border-radius:var(--radius);padding:32px 28px;box-shadow:var(--shadow-sm);}
+.testi .stars{color:var(--gold-600);font-size:15px;letter-spacing:2px;}
+.testi p.quote{margin-top:16px;font-size:15px;color:var(--ink);line-height:1.65;}
+.testi .who{margin-top:22px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--steel-100);padding-top:16px;}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--navy-800);color:var(--gold-500);display:flex;align-items:center;justify-content:center;font-family:'Manrope',sans-serif;font-weight:800;font-size:14px;flex-shrink:0;}
+.who b{display:block;font-size:13.5px;}
+.who span{display:block;font-size:12px;color:var(--ink-soft);}
+
+/* ============ FAQ ============ */
+.faq{background:var(--cream);padding:0 0 110px;}
+.faq-grid{margin-top:56px;max-width:820px;}
+.faq-item{border-bottom:1px solid var(--steel-100);}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;
+  background:none;border:none;text-align:left;padding:24px 0;cursor:pointer;font-family:'Manrope',sans-serif;
+  font-weight:700;font-size:16.5px;color:var(--navy-950);
+}
+.faq-q svg{width:20px;height:20px;flex-shrink:0;transition:transform .3s;color:var(--red-600);}
+.faq-item.open .faq-q svg{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 0 24px;color:var(--ink-soft);font-size:14.5px;max-width:640px;line-height:1.65;}
+
+/* ============ CTA FINAL / FORM ============ */
+.cta-final{
+  background:linear-gradient(135deg, var(--navy-950), var(--navy-800) 60%, var(--red-700));
+  padding:110px 0;color:#fff;
+}
+.cta-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:flex-start;}
+.cta-final h2{color:#fff;font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-top:16px;line-height:1.15;}
+.cta-final .eyebrow{color:var(--gold-500);}
+.cta-final .eyebrow::before{background:var(--gold-500);}
+.cta-final p.lead{color:rgba(255,255,255,0.68);margin-top:20px;font-size:16px;max-width:460px;}
+.cta-points{margin-top:30px;display:flex;flex-direction:column;gap:14px;}
+.cta-points div{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,0.85);}
+.cta-points svg{width:18px;height:18px;color:var(--gold-500);flex-shrink:0;margin-top:2px;}
+.form-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:var(--radius);padding:36px;backdrop-filter:blur(6px);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-card label{font-size:12px;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:0.05em;color:rgba(255,255,255,0.55);display:block;margin-bottom:7px;}
+.form-card input, .form-card select, .form-card textarea{
+  width:100%;padding:13px 14px;border-radius:7px;border:1px solid rgba(255,255,255,0.18);
+  background:rgba(7,15,28,0.4);color:#fff;font-family:'Inter',sans-serif;font-size:14.5px;margin-bottom:18px;
+}
+.form-card input::placeholder, .form-card textarea::placeholder{color:rgba(255,255,255,0.35);}
+.form-card select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M2 4l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;}
+.form-card textarea{min-height:96px;resize:vertical;}
+.form-card .btn{width:100%;margin-top:4px;padding:16px;font-size:14.5px;}
+.form-note{font-size:11.5px;color:rgba(255,255,255,0.4);margin-top:12px;text-align:center;}
+
+/* ============ FOOTER ============ */
+footer{background:var(--navy-950);color:rgba(255,255,255,0.65);padding:70px 0 26px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;}
+.footer-brand .brand{color:#fff;margin-bottom:16px;}
+.footer-brand p{font-size:13.5px;color:rgba(255,255,255,0.5);max-width:280px;line-height:1.6;}
+.footer-col h5{color:#fff;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:18px;}
+.footer-col a, .footer-col p{display:block;font-size:13.5px;margin-bottom:11px;color:rgba(255,255,255,0.55);transition:color .2s;}
+.footer-col a:hover{color:var(--gold-500);}
+.socials{display:flex;gap:12px;margin-top:6px;}
+.socials a{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;transition:background .2s, border-color .2s;}
+.socials a:hover{background:var(--red-600);border-color:var(--red-600);}
+.socials svg{width:16px;height:16px;}
+.footer-bottom{margin-top:56px;padding-top:26px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,0.4);flex-wrap:wrap;gap:10px;}
+
+/* ============ FLOATING WHATSAPP ============ */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:900;background:#22c55e;color:#fff;
+  width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(34,197,94,0.45);transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.08);}
+.wa-float svg{width:30px;height:30px;}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:980px){
+  .nav-links{display:none;}
+  .nav-toggle{display:block;}
+  .about-grid, .process-grid, .cta-grid{grid-template-columns:1fr;}
+  .about-media{order:-1;}
+  .process-media{position:static;margin-top:20px;}
+  .product-grid{grid-template-columns:1fr 1fr;}
+  .product-grid .full{grid-column:span 2;}
+  .benefit-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;}
+  .gitem.wide{grid-column:span 2;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px;}
+}
+@media (max-width:640px){
+  .wrap{padding:0 20px;}
+  .hero-inner{padding:150px 20px 0;}
+  .hero-plate{grid-template-columns:1fr 1fr;}
+  .hero-plate div{padding-bottom:20px;}
+  .about-stats{grid-template-columns:1fr 1fr;}
+  .product-grid{grid-template-columns:1fr;}
+  .product-grid .full{grid-column:span 1;}
+  .benefit-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:34px;}
+  .form-row{grid-template-columns:1fr;}
+  nav{padding:0 20px;}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  .reveal{transition:none;opacity:1;transform:none;}
+  .marquee-track{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header id="siteHeader">
+  <nav>
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <ellipse cx="24" cy="12" rx="14" ry="4" fill="#e6b53d"/>
+        <path d="M10 12 L10 30 Q10 34 24 34 Q38 34 38 30 L38 12" stroke="#e6b53d" stroke-width="2" fill="rgba(230,181,61,0.08)"/>
+        <path d="M16 34 L12 42 M32 34 L36 42 M24 34 L24 42" stroke="#e6b53d" stroke-width="2"/>
+        <line x1="12" y1="42" x2="36" y2="42" stroke="#e6b53d" stroke-width="2"/>
+      </svg>
+      <span class="brand-text"><b>METALÚRGICA BERDO</b><span>COLONIA MENONITA · LA PAMPA</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#productos">Productos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#galeria">Galería</a>
+      <a href="#testimonios">Testimonios</a>
+      <a href="#faq">Preguntas</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-gold btn-sm" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0 11.9 11.9 0 001.7 17.6L0 24l6.6-1.7A11.9 11.9 0 0012 24a11.9 11.9 0 008.4-20.5zM12 21.8a9.8 9.8 0 01-5-1.4l-.36-.21-3.9 1 1-3.8-.24-.4A9.8 9.8 0 1121.8 12 9.8 9.8 0 0112 21.8zm5.4-7.3c-.3-.15-1.76-.87-2-.97s-.45-.15-.64.15-.74.97-.9 1.17-.33.22-.6.07a8 8 0 01-2.4-1.5 9 9 0 01-1.65-2c-.17-.3 0-.46.13-.6s.3-.35.44-.52a2 2 0 00.3-.5.55.55 0 000-.52c-.07-.15-.64-1.56-.88-2.13s-.47-.5-.64-.5h-.55a1.06 1.06 0 00-.77.37 3.2 3.2 0 00-1 2.4c0 1.4 1 2.76 1.16 2.95s2 3 4.8 4.24a16 16 0 001.6.6 3.86 3.86 0 001.77.11 2.9 2.9 0 001.9-1.34 2.4 2.4 0 00.17-1.34c-.08-.13-.27-.2-.57-.35z"/></svg>
+        Solicitar presupuesto
+      </a>
+      <button class="nav-toggle" aria-label="Menú">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="eyebrow reveal in">INGENIERÍA METALÚRGICA PARA EL AGRO</span>
+    <h1 class="reveal in">Estructuras que sostienen <em>la producción</em> del campo argentino.</h1>
+    <p class="hero-sub reveal in reveal-delay-1">Diseñamos y fabricamos silos, guardaganado, cargadores y tranqueras en Colonia Menonita, La Pampa. Financiamiento propio, montaje con grúa y despacho a todo el país.</p>
+    <div class="hero-actions reveal in reveal-delay-2">
+      <a class="btn btn-gold" href="#contacto">Solicitar presupuesto</a>
+      <a class="btn btn-outline" href="#productos">Ver catálogo</a>
+    </div>
+    <div class="hero-plate reveal in reveal-delay-3">
+      <div><b>2 – 24 TN</b><span>Rango de fabricación de silos</span></div>
+      <div><b>0-30-60-90-120</b><span>Días de financiamiento</span></div>
+      <div><b>Grúa propia</b><span>Traslado y montaje incluido</span></div>
+      <div><b>Todo el país</b><span>Cobertura de envíos</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="corrugated on-dark"></div>
+
+<!-- ============ QUIENES SOMOS ============ -->
+<section class="about" id="nosotros">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow">Quiénes somos</span>
+      <h2>Precisión de taller, escala de planta industrial.</h2>
+      <p class="lead">Metalúrgica Berdo fabrica equipamiento metálico para el sector agropecuario desde Colonia Menonita, La Pampa. Trabajamos codo a codo con acopios, cooperativas, plantas de alimentos balanceados y productores de todo el país, combinando el oficio de la tradición constructiva menonita con procesos de fabricación prolijos y montaje propio en obra.</p>
+      <div class="about-stats">
+        <div class="stat"><b>2–24 tn</b><span>Capacidad de silos</span></div>
+        <div class="stat"><b>100%</b><span>Montaje con grúa propia</span></div>
+        <div class="stat"><b>5 líneas</b><span>De producto agropecuario</span></div>
+        <div class="stat"><b>Nacional</b><span>Cobertura de envíos</span></div>
+      </div>
+    </div>
+    <div class="about-media reveal reveal-delay-1">
+      <img src="img/crane-silo-1.jpeg" alt="Montaje de silo con grúa en planta de Metalúrgica Berdo" loading="lazy">
+      <div class="about-tag">
+        <b>Montaje in situ</b>
+        <span>Izamos y ubicamos cada silo con grúa propia, sin depender de terceros.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATALOGO ============ -->
+<section class="catalog" id="productos">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Catálogo de productos</span>
+      <h2>Equipamiento fabricado para trabajar a la intemperie.</h2>
+      <p class="lead">Cada pieza sale de nuestro taller con estructura reforzada, terminación anticorrosiva y las medidas que tu establecimiento necesita.</p>
+    </div>
+
+    <div class="product-grid">
+
+      <div class="plate reveal">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <div class="plate-media">
+          <span class="plate-ribbon">Autoconsumo</span>
+          <img src="img/prod-silo-autoconsumo-clean.jpeg" alt="Silo autoconsumo de 12 toneladas" loading="lazy">
+        </div>
+        <div class="plate-body">
+          <h3>Silo Autoconsumo 12 Tn</h3>
+          <p>Silo comedero autoportante, ideal para optimizar la alimentación de tu hacienda directamente en el campo.</p>
+          <div class="plate-specs">
+            <div><span class="k">Fabricación</span><span class="v">Desde 2 hasta 24 tn</span></div>
+            <div><span class="k">Financiamiento</span><span class="v">0-30-60-90-120 días</span></div>
+            <div><span class="k">Envíos</span><span class="v">A todo el país</span></div>
+          </div>
+          <a class="plate-cta" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20consultar%20por%20el%20Silo%20Autoconsumo%2012%20Tn" target="_blank" rel="noopener">Consultar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal reveal-delay-1">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <div class="plate-media">
+          <span class="plate-ribbon">Cono 45°</span>
+          <img src="img/prod-silo-aereo-clean.jpeg" alt="Silo aéreo cono 45 grados" loading="lazy">
+        </div>
+        <div class="plate-body">
+          <h3>Silo Aéreo Cono 45°</h3>
+          <p>Estructura elevada ideal para el almacenamiento de granos o fertilizantes, con distintas medidas en stock.</p>
+          <div class="plate-specs">
+            <div><span class="k">Uso</span><span class="v">Granos y fertilizantes</span></div>
+            <div><span class="k">Financiamiento</span><span class="v">0-30-60-90-120 días</span></div>
+            <div><span class="k">Envíos</span><span class="v">A todo el país</span></div>
+          </div>
+          <a class="plate-cta" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20consultar%20por%20el%20Silo%20A%C3%A9reo%20Cono%2045%C2%B0" target="_blank" rel="noopener">Consultar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal reveal-delay-2">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <div class="plate-media">
+          <span class="plate-ribbon">Portátil</span>
+          <img src="img/prod-cargadores-clean.jpeg" alt="Cargadores de hacienda portátiles" loading="lazy">
+        </div>
+        <div class="plate-body">
+          <h3>Cargadores de Hacienda Portátiles</h3>
+          <p>Optimizá la carga de tu ganado con cargadores reubicables, listos para entrega inmediata.</p>
+          <div class="plate-specs">
+            <div><span class="k">Disponibilidad</span><span class="v">Entrega inmediata</span></div>
+            <div><span class="k">Financiamiento</span><span class="v">0-30-60-90-120 días</span></div>
+            <div><span class="k">Envíos</span><span class="v">A todo el país</span></div>
+          </div>
+          <a class="plate-cta" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20consultar%20por%20los%20Cargadores%20de%20Hacienda%20Port%C3%A1tiles" target="_blank" rel="noopener">Consultar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <div class="plate-media">
+          <span class="plate-ribbon">A medida</span>
+          <img src="img/prod-guardaganado-clean.jpeg" alt="Guardaganado a medida" loading="lazy">
+        </div>
+        <div class="plate-body">
+          <h3>Guardaganado a Medida</h3>
+          <p>Fabricamos guardaganado en caño estructural, a la medida exacta que requiere tu tranquera o acceso.</p>
+          <div class="plate-specs">
+            <div><span class="k">Fabricación</span><span class="v">A medida</span></div>
+            <div><span class="k">Financiamiento</span><span class="v">0-30-60-90-120 días</span></div>
+            <div><span class="k">Envíos</span><span class="v">A todo el país</span></div>
+          </div>
+          <a class="plate-cta" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20consultar%20por%20el%20Guardaganado%20a%20Medida" target="_blank" rel="noopener">Consultar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal reveal-delay-1">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <div class="plate-media">
+          <span class="plate-ribbon">Caño común</span>
+          <img src="img/prod-tranqueras-clean.jpeg" alt="Tranqueras de caño" loading="lazy" style="object-position:center 30%;">
+        </div>
+        <div class="plate-body">
+          <h3>Tranqueras de Caño</h3>
+          <p>Tranqueras de caño común fabricadas a la medida que necesites, para todo tipo de acceso rural.</p>
+          <div class="plate-specs">
+            <div><span class="k">Material</span><span class="v">Caño común</span></div>
+            <div><span class="k">Financiamiento</span><span class="v">0-30-60-90 días</span></div>
+            <div><span class="k">Envíos</span><span class="v">A todo el país</span></div>
+          </div>
+          <a class="plate-cta" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20consultar%20por%20las%20Tranqueras%20de%20Ca%C3%B1o" target="_blank" rel="noopener">Consultar por WhatsApp
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="plate reveal reveal-delay-2" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:34px 30px;background:linear-gradient(135deg,#152c4e,#0e1c31);">
+        <span class="bolt tl"></span><span class="bolt tr"></span><span class="bolt bl"></span><span class="bolt br"></span>
+        <span class="eyebrow" style="margin-bottom:14px;">¿No encontrás lo que buscás?</span>
+        <h3 style="color:#fff;font-size:20px;font-weight:700;line-height:1.35;">Fabricamos piezas metálicas a medida para tu establecimiento.</h3>
+        <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-top:12px;">Contanos qué necesitás y lo desarrollamos en planta, desde 2 hasta 24 toneladas de capacidad.</p>
+        <a class="btn btn-gold btn-sm" style="margin-top:22px;" href="#contacto">Consultar a medida</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="corrugated"></div>
+
+<!-- ============ PROCESO ============ -->
+<section class="process" id="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Proceso de trabajo</span>
+      <h2 style="font-size:clamp(30px,3.4vw,42px);">De la consulta al montaje en tu campo.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step-num mono">01</span>
+          <div><h4>Consulta y relevamiento</h4><p>Relevamos la necesidad: capacidad, uso y características del establecimiento.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num mono">02</span>
+          <div><h4>Diseño y presupuesto</h4><p>Definimos medidas, materiales y condiciones de financiamiento a medida.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num mono">03</span>
+          <div><h4>Fabricación en planta</h4><p>Corte, soldadura y armado en nuestro taller de Colonia Menonita, La Pampa.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num mono">04</span>
+          <div><h4>Control de calidad</h4><p>Revisamos soldaduras, pintura anticorrosiva y terminaciones antes del despacho.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num mono">05</span>
+          <div><h4>Logística y montaje</h4><p>Trasladamos e izamos cada estructura con grúa propia, directo en tu campo o planta.</p></div>
+        </div>
+        <div class="step">
+          <span class="step-num mono">06</span>
+          <div><h4>Servicio de postventa</h4><p>Acompañamos la puesta en marcha y el mantenimiento de cada equipo entregado.</p></div>
+        </div>
+      </div>
+      <div class="process-media reveal reveal-delay-1">
+        <img src="img/crane-silo-2.jpeg" alt="Grúa realizando el montaje de un silo en planta" loading="lazy">
+        <div class="cap"><span>Montaje con grúa propia</span><span>Etapa 05</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENEFICIOS ============ -->
+<section class="benefits">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2>Robustez, precisión y respaldo en cada entrega.</h2>
+    </div>
+    <div class="benefit-grid">
+      <div class="benefit reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M7 7V5a2 2 0 012-2h6a2 2 0 012 2v2"/></svg>
+        <h4>Fabricación a medida</h4>
+        <p>Cada silo, guardaganado o tranquera se diseña según las medidas y el uso real de tu establecimiento.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        <h4>Financiamiento propio</h4>
+        <p>Planes de 0, 30, 60, 90 y 120 días para que la inversión acompañe tu ciclo productivo.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 12h13l4 4V8l-4 4"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+        <h4>Envíos a todo el país</h4>
+        <p>Coordinamos logística propia para llegar a acopios, cooperativas y campos en cualquier provincia.</p>
+      </div>
+      <div class="benefit reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2 5 5 .5-4 3.5 1 5-4-2.5L8 16l1-5-4-3.5L10 7z"/></svg>
+        <h4>Montaje con grúa propia</h4>
+        <p>No dependemos de terceros: izamos y ubicamos cada estructura en el lugar exacto que necesitás.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 4.5v6c0 5-3.6 8.7-9 9.5-5.4-.8-9-4.5-9-9.5v-6z"/></svg>
+        <h4>Tradición menonita</h4>
+        <p>Oficio y prolijidad heredados de la tradición constructiva de Colonia Menonita, La Pampa.</p>
+      </div>
+      <div class="benefit reveal reveal-delay-2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-6 8 6v12"/><path d="M9 21v-6h6v6"/></svg>
+        <h4>Materiales industriales</h4>
+        <p>Chapa galvanizada, caño estructural y terminación anticorrosiva pensada para la intemperie.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIA ============ -->
+<section class="gallery" id="galeria">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trabajos realizados</span>
+      <h2 style="font-size:clamp(30px,3.4vw,42px);">Fabricación, izaje y montaje en obra.</h2>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gitem wide tall" data-label="Montaje de silo con grúa" onclick="openLightbox('img/crane-silo-hero.jpeg')">
+        <img src="img/crane-silo-hero.jpeg" alt="Izaje de silo con grúa" loading="lazy">
+      </div>
+      <div class="gitem" data-label="Estructura de base para silo" onclick="openLightbox('img/crane-silo-1.jpeg')">
+        <img src="img/crane-silo-1.jpeg" alt="Base metálica de silo en obra" loading="lazy">
+      </div>
+      <div class="gitem" data-label="Grúa posicionando silo" onclick="openLightbox('img/crane-silo-2.jpeg')">
+        <img src="img/crane-silo-2.jpeg" alt="Grúa posicionando cuerpo de silo" loading="lazy">
+      </div>
+      <div class="gitem wide" data-label="Trailers y equipos a medida" onclick="openLightbox('img/gallery-trailers-collage.jpeg')">
+        <img src="img/gallery-trailers-collage.jpeg" alt="Trailers y acoplados fabricados a medida" loading="lazy">
+      </div>
+      <div class="gitem" data-label="Tranqueras terminadas" onclick="openLightbox('img/prod-tranqueras-clean.jpeg')">
+        <img src="img/prod-tranqueras-clean.jpeg" alt="Tranqueras de caño terminadas" loading="lazy">
+      </div>
+      <div class="gitem" data-label="Cargadores portátiles" onclick="openLightbox('img/prod-cargadores-clean.jpeg')">
+        <img src="img/prod-cargadores-clean.jpeg" alt="Cargadores de hacienda portátiles" loading="lazy">
+      </div>
+      <div class="gitem wide" data-label="Equipos de transporte a medida" onclick="openLightbox('img/gallery-hilux-collage.jpeg')">
+        <img src="img/gallery-hilux-collage.jpeg" alt="Acoplados a medida transportando vehículos" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- ============ SECTORES ============ -->
+<div class="sectors">
+  <div class="marquee-track">
+    <span>Acopios de granos</span><span>Cooperativas agropecuarias</span><span>Plantas de alimento balanceado</span><span>Productores ganaderos</span><span>Establecimientos agrícolas</span><span>Empresas de logística de granos</span>
+    <span>Acopios de granos</span><span>Cooperativas agropecuarias</span><span>Plantas de alimento balanceado</span><span>Productores ganaderos</span><span>Establecimientos agrícolas</span><span>Empresas de logística de granos</span>
+  </div>
+</div>
+
+<!-- ============ TESTIMONIOS ============ -->
+<section class="testimonials" id="testimonios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonios</span>
+      <h2 style="font-size:clamp(30px,3.4vw,42px);">Lo que dicen quienes ya trabajan con nosotros.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Nos hicieron el silo autoconsumo a medida y el montaje con grúa propia nos evitó un dolor de cabeza enorme. Llegaron, izaron y quedó listo en el día.</p>
+        <div class="who"><div class="avatar">MR</div><div><b>Marcos R.</b><span>Productor ganadero, La Pampa</span></div></div>
+      </div>
+      <div class="testi reveal reveal-delay-1">
+        <div class="stars">★★★★★</div>
+        <p class="quote">El guardaganado a medida llegó en el plazo prometido y la terminación es de primera. Se nota la mano de obra prolija en cada soldadura.</p>
+        <div class="who"><div class="avatar">CO</div><div><b>Cooperativa agropecuaria</b><span>Córdoba</span></div></div>
+      </div>
+      <div class="testi reveal reveal-delay-2">
+        <div class="stars">★★★★★</div>
+        <p class="quote">Buena calidad, buen precio y el financiamiento fue real, sin sorpresas. Ya es el segundo silo aéreo que les compramos para el establecimiento.</p>
+        <div class="who"><div class="avatar">EF</div><div><b>Estancia familiar</b><span>Buenos Aires</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 style="font-size:clamp(30px,3.4vw,42px);">Todo lo que necesitás saber antes de pedir tu equipo.</h2>
+    </div>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <button class="faq-q">¿Qué capacidades de silos fabrican?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Fabricamos silos desde 2 hasta 24 toneladas, tanto autoconsumo como aéreos con cono de descarga a 45°, según el uso que necesites darle en tu establecimiento.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Hacen envíos a todo el país?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Sí, coordinamos la logística para despachar cualquiera de nuestros productos a todo el país, incluyendo el montaje en obra cuando corresponde.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Ofrecen financiamiento propio?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Sí, ofrecemos planes de financiamiento propio de 0, 30, 60, 90 y 120 días según el producto, para que puedas planificar la inversión junto a tu ciclo productivo.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Realizan el montaje de los silos?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Sí, contamos con grúa propia para el izaje y montaje de silos directamente en tu campo, planta o acopio, sin necesidad de contratar terceros.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">¿Pueden fabricar piezas a medida que no estén en el catálogo?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="faq-a"><p>Sí, además del catálogo estándar fabricamos guardaganado, tranqueras y otras estructuras metálicas a medida según las dimensiones y el uso que nos indiques.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL + FORM ============ -->
+<section class="cta-final" id="contacto">
+  <div class="wrap cta-grid">
+    <div class="reveal">
+      <span class="eyebrow">Solicitá tu presupuesto</span>
+      <h2>Contanos qué necesitás para tu campo o planta.</h2>
+      <p class="lead">Completá el formulario y lo recibimos directo por WhatsApp, o escribinos al 2923 56-0017.</p>
+      <div class="cta-points">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Respuesta directa por WhatsApp</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Presupuesto sin cargo y a medida</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>Financiamiento y logística incluidos en la propuesta</div>
+      </div>
+    </div>
+    <div class="form-card reveal reveal-delay-1">
+      <form id="quoteForm">
+        <div class="form-row">
+          <div>
+            <label for="f-name">Nombre y apellido</label>
+            <input id="f-name" type="text" placeholder="Ej: Juan Pérez" required>
+          </div>
+          <div>
+            <label for="f-phone">Teléfono / WhatsApp</label>
+            <input id="f-phone" type="tel" placeholder="Ej: 2923 000000" required>
+          </div>
+        </div>
+        <label for="f-product">Producto de interés</label>
+        <select id="f-product">
+          <option>Silo Autoconsumo 12 Tn</option>
+          <option>Silo Aéreo Cono 45°</option>
+          <option>Cargadores de Hacienda Portátiles</option>
+          <option>Guardaganado a Medida</option>
+          <option>Tranqueras de Caño</option>
+          <option>Otro / a medida</option>
+        </select>
+        <label for="f-msg">Contanos tu necesidad</label>
+        <textarea id="f-msg" placeholder="Capacidad, ubicación del establecimiento, plazos, etc."></textarea>
+        <button type="submit" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0 11.9 11.9 0 001.7 17.6L0 24l6.6-1.7A11.9 11.9 0 0012 24a11.9 11.9 0 008.4-20.5zM12 21.8a9.8 9.8 0 01-5-1.4l-.36-.21-3.9 1 1-3.8-.24-.4A9.8 9.8 0 1121.8 12 9.8 9.8 0 0112 21.8z"/></svg>
+          Enviar consulta por WhatsApp
+        </button>
+        <p class="form-note">Al enviar, se abrirá WhatsApp con tu consulta pre-cargada al +54 9 2923 56-0017.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="#top" class="brand">
+        <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+          <ellipse cx="24" cy="12" rx="14" ry="4" fill="#e6b53d"/>
+          <path d="M10 12 L10 30 Q10 34 24 34 Q38 34 38 30 L38 12" stroke="#e6b53d" stroke-width="2" fill="rgba(230,181,61,0.08)"/>
+          <path d="M16 34 L12 42 M32 34 L36 42 M24 34 L24 42" stroke="#e6b53d" stroke-width="2"/>
+          <line x1="12" y1="42" x2="36" y2="42" stroke="#e6b53d" stroke-width="2"/>
+        </svg>
+        <span class="brand-text"><b>METALÚRGICA BERDO</b><span>COLONIA MENONITA · LA PAMPA</span></span>
+      </a>
+      <p>Fabricación de silos y equipamiento agropecuario con financiamiento propio y montaje con grúa, para todo el país.</p>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+        <a href="https://wa.me/5492923560017" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0 11.9 11.9 0 001.7 17.6L0 24l6.6-1.7A11.9 11.9 0 0012 24a11.9 11.9 0 008.4-20.5zM12 21.8a9.8 9.8 0 01-5-1.4l-.36-.21-3.9 1 1-3.8-.24-.4A9.8 9.8 0 1121.8 12 9.8 9.8 0 0112 21.8z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h5>Navegación</h5>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#productos">Productos</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#galeria">Galería</a>
+      <a href="#faq">Preguntas frecuentes</a>
+    </div>
+    <div class="footer-col">
+      <h5>Productos</h5>
+      <a href="#productos">Silo Autoconsumo 12 Tn</a>
+      <a href="#productos">Silo Aéreo Cono 45°</a>
+      <a href="#productos">Cargadores portátiles</a>
+      <a href="#productos">Guardaganado a medida</a>
+      <a href="#productos">Tranqueras de caño</a>
+    </div>
+    <div class="footer-col">
+      <h5>Contacto</h5>
+      <p>Colonia Menonita, La Pampa, Argentina</p>
+      <a href="https://wa.me/5492923560017" target="_blank" rel="noopener">WhatsApp: 2923 56-0017</a>
+      <a href="#contacto">Formulario de contacto</a>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Metalúrgica Berdo. Todos los derechos reservados.</span>
+    <span>Calidad menonita garantizada.</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5492923560017?text=Hola%2C%20quiero%20solicitar%20un%20presupuesto" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0012 0 11.9 11.9 0 001.7 17.6L0 24l6.6-1.7A11.9 11.9 0 0012 24a11.9 11.9 0 008.4-20.5zM12 21.8a9.8 9.8 0 01-5-1.4l-.36-.21-3.9 1 1-3.8-.24-.4A9.8 9.8 0 1121.8 12 9.8 9.8 0 0112 21.8z"/></svg>
+</a>
+
+<script>
+// Sticky header
+const header = document.getElementById('siteHeader');
+window.addEventListener('scroll', ()=>{
+  header.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:0.15});
+revealEls.forEach(el=>io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const q = item.querySelector('.faq-q');
+  const a = item.querySelector('.faq-a');
+  q.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(o=>{
+      o.classList.remove('open');
+      o.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      a.style.maxHeight = a.scrollHeight + 'px';
+    }
+  });
+});
+
+// Lightbox
+function openLightbox(src){
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+}
+document.getElementById('lightbox').addEventListener('click', (e)=>{
+  if(e.target.id === 'lightbox') closeLightbox();
+});
+
+// Mobile nav toggle -> smooth scroll fallback (simple show/hide as inline menu)
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.querySelector('.nav-links');
+navToggle.addEventListener('click', ()=>{
+  const isOpen = navLinks.style.display === 'flex';
+  navLinks.style.display = isOpen ? 'none' : 'flex';
+  navLinks.style.cssText += isOpen ? '' : 'position:fixed;top:70px;left:0;right:0;background:rgba(7,15,28,0.98);flex-direction:column;padding:24px 32px;gap:20px;';
+});
+
+// Form -> WhatsApp
+document.getElementById('quoteForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const product = document.getElementById('f-product').value;
+  const msg = document.getElementById('f-msg').value.trim();
+  let text = `Hola, mi nombre es ${name}. Quiero solicitar un presupuesto para: ${product}.`;
+  if(phone) text += ` Mi teléfono de contacto es ${phone}.`;
+  if(msg) text += ` Detalle: ${msg}`;
+  const url = `https://wa.me/5492923560017?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+});
+</script>
+
+</body>
+</html>
